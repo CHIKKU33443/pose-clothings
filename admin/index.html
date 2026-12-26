@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Store Admin — Pose Clothing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-page">
+    <section class="login-panel" id="loginPanel" aria-labelledby="loginTitle">
+      <a class="brand" href="../index.html" aria-label="Pose Clothing storefront">
+        <img src="../assets/logo-display.png" alt="Pose Clothing" />
+      </a>
+      <p class="eyebrow">STORE MANAGEMENT</p>
+      <h1 id="loginTitle">Admin sign in</h1>
+      <p class="muted">Sign in with the admin account configured for this store.</p>
+      <form id="loginForm">
+        <label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254" /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256" /></label>
+        <button class="button button-dark" type="submit">Sign in</button>
+      </form>
+      <p class="notice" id="loginNotice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <header class="topbar">
+        <a class="brand" href="../index.html" aria-label="Pose Clothing storefront">
+          <img src="../assets/logo-display.png" alt="Pose Clothing" />
+        </a>
+        <div class="topbar-user">
+          <span id="adminEmail"></span>
+          <button class="button button-light" id="signOutButton" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">POSE CLOTHING</p><h1>Store admin</h1></div>
+        <a class="store-link" href="../index.html">View storefront ↗</a>
+      </div>
+
+      <nav class="tabs" aria-label="Admin sections">
+        <button type="button" class="tab active" data-section="overview">Overview</button>
+        <button type="button" class="tab" data-section="products">Products</button>
+        <button type="button" class="tab" data-section="categories">Categories</button>
+        <button type="button" class="tab" data-section="inventory">Inventory</button>
+        <button type="button" class="tab" data-section="orders">Orders</button>
+        <button type="button" class="tab" data-section="returns">Returns</button>
+        <button type="button" class="tab" data-section="coupons">Coupons</button>
+        <button type="button" class="tab" data-section="content">Storefront</button>
+        <button type="button" class="tab" data-section="newsletter">Email campaigns</button>
+        <button type="button" class="tab" data-section="shipping">Settings</button>
+      </nav>
+
+      <p class="notice" id="dashboardNotice" role="status" aria-live="polite"></p>
+
+      <section class="admin-section active" id="section-overview" aria-labelledby="overviewTitle">
+        <div class="section-title"><div><p class="eyebrow">AT A GLANCE</p><h2 id="overviewTitle">Overview</h2></div><button type="button" class="button button-light" data-refresh>Refresh</button></div>
+        <div class="metric-grid" id="overviewMetrics"></div>
+        <div class="sales-panel"><h3>Low-stock alerts</h3><div class="record-list" id="lowStockAlerts"></div></div>
+        <div class="sales-panel">
+          <h3>Last 7 days</h3>
+          <div class="sales-report" id="salesReport"></div>
+        </div>
+        <p class="muted">Orders are WhatsApp-confirmation requests; value includes confirmed, packed, shipped, and delivered orders.</p>
+      </section>
+
+      <section class="admin-section" id="section-products" aria-labelledby="productsTitle">
+        <div class="section-title"><div><p class="eyebrow">CATALOGUE</p><h2 id="productsTitle">Products</h2></div><div class="form-actions"><button type="button" class="button button-dark" id="quickAddProduct">+ Add product</button><button type="button" class="button button-light" data-refresh>Refresh</button></div></div>
+        <label>Search products<input id="productSearch" type="search" placeholder="Search name, SKU, category" /></label>
+        <p class="muted">New products start as drafts. Publish only after checking details, photos, and size stock.</p>
+        <form class="editor-form" id="productForm">
+          <input name="id" type="hidden" />
+          <h3 id="productFormTitle">Add product</h3>
+          <div class="form-grid">
+            <label>Existing storefront product ID (optional)<input name="legacy_id" maxlength="80" placeholder="pose-boxy-tee-black" /></label>
+            <label>Collection<select name="collection"><option value="all-products">All products</option><option value="new-collection">New collection</option></select></label>
+            <label>Product name<input name="name" required maxlength="120" /></label>
+            <label>Category<select name="category" required><option value="">Choose category</option></select></label>
+            <label>Product URL slug<input name="slug" maxlength="120" pattern="[A-Za-z0-9-]*" /></label>
+            <label>Color<input name="color" maxlength="40" value="Black" required /></label>
+            <label>Fit<select name="fit"><option value="regular">Regular</option><option value="oversized">Oversized</option></select></label>
+            <label>SKU<input name="sku" maxlength="64" /></label>
+            <label>MRP (₹)<input name="mrp" type="number" min="0" step="0.01" required /></label>
+            <label>Selling price (₹)<input name="selling_price" type="number" min="0" step="0.01" required /></label>
+            <label>Fabric GSM<input name="fabric_gsm" type="number" min="0" max="10000" step="1" /></label>
+            <label>Display order<input name="sort_order" type="number" min="0" max="100000" step="1" value="0" /></label>
+            <label class="checkbox-label"><input name="is_featured" type="checkbox" /> Feature on storefront</label>
+            <label class="checkbox-label"><input name="active" type="checkbox" /> Publish product immediately</label>
+          </div>
+          <p class="muted">The selected category controls which homepage section includes this product. Use Display order to arrange products inside the section.</p>
+          <label>Product photos<input id="productImageFiles" type="file" accept="image/*" multiple /></label>
+          <div class="form-actions"><button class="button button-light" id="uploadProductImages" type="button" disabled>Upload selected photos</button></div>
+          <p class="muted">Choose multiple photos. Images are resized/compressed before upload. The first photo is the storefront primary image; use the arrows to reorder. Maximum 8 photos per product.</p>
+          <div class="product-image-preview" id="productImagePreview" aria-live="polite"></div>
+          <label>Image paths / URLs (use the photo controls to change)<textarea name="images" rows="2" readonly placeholder="Uploaded photo URLs appear here."></textarea></label>
+          <label>Product details<textarea name="description" rows="2" maxlength="2000"></textarea></label>
+          <label>Size guide<textarea name="size_chart" rows="2" maxlength="1000" placeholder="M: Chest 42in"></textarea></label>
+          <label>Wash &amp; care<textarea name="wash_care" rows="2" maxlength="2000"></textarea></label>
+          <label>Shipping information<textarea name="shipping_info" rows="2" maxlength="1000"></textarea></label>
+          <label>Sizes / initial stock (one per line: size, color, SKU, stock)<textarea name="variants" rows="3" placeholder="M, Black, POSE-M-BLK, 5"></textarea></label>
+          <div class="form-actions"><button class="button button-dark" type="submit">Save product</button><button class="button button-light" id="cancelProductEdit" type="button" hidden>Cancel edit</button></div>
+          <p class="muted">Save an inactive product as a draft. Publish it only after checking its details and stock.</p>
+        </form>
+        <div class="record-list" id="productList"></div>
+      </section>
+
+      <section class="admin-section" id="section-categories" aria-labelledby="categoriesTitle">
+        <div class="section-title"><div><p class="eyebrow">STOREFRONT NAVIGATION</p><h2 id="categoriesTitle">Categories</h2></div><button type="button" class="button button-light" data-refresh>Refresh</button></div>
+        <form class="editor-form" id="categoryForm">
+          <input name="id" type="hidden" />
+          <h3 id="categoryFormTitle">Add a category</h3>
+          <div class="form-grid">
+            <label>Name<input name="name" required maxlength="60" /></label>
+            <label>URL slug<input name="slug" maxlength="80" placeholder="generated-from-name" /></label>
+            <label>Image URL<input name="image_url" maxlength="1000" /></label>
+            <label>Upload category image<input id="categoryImageFile" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+            <label>Sort order<input name="sort_order" type="number" min="0" max="10000" step="1" value="0" required /></label>
+            <label class="checkbox-label"><input name="is_active" type="checkbox" checked /> Live on storefront</label>
+          </div>
+          <div class="content-photo-preview-wrap"><img class="content-photo-preview" id="categoryImagePreview" alt="Category image preview" hidden /></div>
+          <div class="form-actions">
+            <button class="button button-dark" id="categorySubmitButton" type="submit">Add category</button>
+            <button class="button button-light" id="cancelCategoryEdit" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <p class="muted">Live categories appear in the storefront navigation and as homepage product sections, ordered below New Arrivals. Draft hides that category section; live products remain in New Arrivals. Use Edit and Move up/down to manage captions and order.</p>
+        <div class="record-list" id="categoryList"></div>
+      </section>
+
+      <section class="admin-section" id="section-inventory" aria-labelledby="inventoryTitle">
+        <div class="section-title"><div><p class="eyebrow">LIVE STOCK</p><h2 id="inventoryTitle">Inventory</h2></div><button type="button" class="button button-light" data-refresh>Refresh</button></div>
+        <p class="muted">Edit size quantities and use Save All. Each changed quantity is recorded in the stock audit log.</p>
+        <div class="record-list" id="inventoryList"></div>
+        <div class="sales-panel"><h3>Recent stock activity</h3><div class="record-list" id="stockAuditList"></div></div>
+      </section>
+
+      <section class="admin-section" id="section-orders" aria-labelledby="ordersTitle">
+        <div class="section-title"><div><p class="eyebrow">WHATSAPP CONFIRMATION</p><h2 id="ordersTitle">Orders</h2></div><button type="button" class="button button-light" data-refresh>Refresh</button></div>
+        <form class="editor-form" id="orderForm">
+          <h3>Record an order</h3>
+          <p class="muted">Website requests are saved here automatically. Use this form only for orders agreed directly on WhatsApp.</p>
+          <div class="form-grid">
+            <label>Customer name<input name="customer_name" required maxlength="120" /></label>
+            <label>Phone<input name="customer_phone" type="tel" required maxlength="30" /></label>
+            <label>Email (optional)<input name="customer_email" type="email" maxlength="254" /></label>
+            <label>Shipping fee (₹)<input name="shipping_fee" type="number" min="0" step="0.01" value="0" required /></label>
+          </div>
+          <label>Delivery address<textarea name="delivery_address" rows="2" required maxlength="800"></textarea></label>
+          <label>Order items (one per line: product UUID, product name, size, color, SKU, quantity, unit price)<textarea name="items" rows="3" required placeholder="UUID from Products, POSE HEAVYWEIGHT TEE BLACK, M, Black, POSE-M-BLK, 1, 349"></textarea></label>
+          <p class="muted">Use the product UUID shown in Products & stock. Variant must match the saved size, color and SKU to deduct stock when confirmed.</p>
+          <label>Internal note (optional)<input name="notes" maxlength="1000" /></label>
+          <button class="button button-dark" type="submit">Save order</button>
+        </form>
+        <p class="muted">After dispatch, set the order to Shipped, save the India Post tracking ID, then share it manually with the customer on WhatsApp or email.</p>
+        <div class="record-list" id="orderList"></div>
+      </section>
+
+      <section class="admin-section" id="section-returns" aria-labelledby="returnsTitle">
+        <div class="section-title"><div><p class="eyebrow">AFTER-SALES</p><h2 id="returnsTitle">Returns & exchanges</h2></div><button type="button" class="button button-light" data-refresh>Refresh</button></div>
+        <form class="editor-form" id="returnForm">
+          <h3>Record a request</h3>
+          <label>Order ID<input name="order_id" required placeholder="Paste order ID" /></label>
+          <label>Reason / item details<textarea name="reason" rows="2" required maxlength="1000"></textarea></label>
+          <button class="button button-dark" type="submit">Save request</button>
+          <p class="muted">Use the order ID shown in the order record. Apply the store's published return policy when deciding requests.</p>
+        </form>
+        <div class="record-list" id="returnList"></div>
+      </section>
+
+      <section class="admin-section" id="section-coupons" aria-labelledby="couponsTitle">
+        <div class="section-title"><div><p class="eyebrow">PROMOTIONS</p><h2 id="couponsTitle">Coupons</h2></div><button type="button" class="button button-light" data-refresh>Refresh</button></div>
+        <form class="editor-form" id="couponForm">
+          <input name="id" type="hidden" />
+          <h3 id="couponFormTitle">Add coupon</h3>
+          <div class="form-grid">
+            <label>Code<input name="code" required maxlength="32" /></label>
+            <label>Discount type<select name="discount_type"><option value="percent">Percent</option><option value="fixed">Fixed amount (₹)</option></select></label>
+            <label>Value<input name="value" type="number" min="0.01" step="0.01" required /></label>
+            <label>Minimum order (₹)<input name="minimum_order" type="number" min="0" step="0.01" value="0" /></label>
+            <label>Starts at (optional)<input name="starts_at" type="datetime-local" /></label>
+            <label>Ends at (optional)<input name="ends_at" type="datetime-local" /></label>
+            <label class="checkbox-label"><input name="active" type="checkbox" checked /> Active</label>
+          </div>
+          <div class="form-actions"><button class="button button-dark" type="submit">Save coupon</button><button class="button button-light" id="cancelCouponEdit" type="button" hidden>Cancel edit</button></div>
+        </form>
+        <p class="muted">Active coupons are validated and applied to website checkout. Orders from WhatsApp must have any agreed discount entered manually.</p>
+        <div class="record-list" id="couponList"></div>
+      </section>
+
+      <section class="admin-section" id="section-content" aria-labelledby="contentTitle">
+        <div class="section-title"><div><p class="eyebrow">STOREFRONT</p><h2 id="contentTitle">Homepage &amp; footer</h2></div><button type="button" class="button button-light" data-refresh>Refresh</button></div>
+        <p class="muted">Manage the home hero slides and the five photos at the bottom of the store. Uploads use the existing public product-images bucket; changes go live after Save.</p>
+        <form class="editor-form" id="storeConfigForm">
+          <h3>Announcements &amp; store settings</h3>
+          <div class="form-grid">
+            <label>Top announcement text (separate slides with |)<input name="top_announcement_text" maxlength="400" /></label>
+            <label>Top announcement speed<input name="top_announcement_speed" type="number" min="5" max="240" step="1" /></label>
+            <label class="checkbox-label"><input name="top_announcement_active" type="checkbox" /> Show top announcement</label>
+            <label>Bottom announcement text<input name="bottom_announcement_text" maxlength="400" /></label>
+            <label>Bottom announcement speed<input name="bottom_announcement_speed" type="number" min="5" max="240" step="1" /></label>
+            <label class="checkbox-label"><input name="bottom_announcement_active" type="checkbox" /> Show bottom announcement</label>
+            <label>Free shipping threshold (₹)<input name="free_shipping_threshold" type="number" min="0" step="0.01" required /></label>
+            <label>Flat shipping fee (₹)<input name="flat_shipping_fee" type="number" min="0" step="0.01" required /></label>
+            <label>Low-stock threshold<input name="low_stock_threshold" type="number" min="0" step="1" required /></label>
+            <label>WhatsApp number<input name="whatsapp_number" type="tel" pattern="[0-9]{8,15}" required /></label>
+            <label>WhatsApp group URL<input name="whatsapp_group_url" type="url" maxlength="500" /></label>
+          </div>
+          <button class="button button-dark" type="submit">Save &amp; Sync Now</button>
+        </form>
+        <form class="editor-form" id="contentForm">
+          <div class="section-title content-editor-heading"><h3>Homepage banners</h3><button class="button button-light" id="addHeroSlide" type="button">+ Add banner</button></div>
+          <div class="content-editor-list" id="heroSlideEditor"></div>
+          <h3>Footer photos</h3>
+          <div class="content-editor-list" id="footerPhotoEditor"></div>
+          <button class="button button-dark" type="submit">Save storefront content</button>
+        </form>
+      </section>
+
+      <section class="admin-section" id="section-newsletter" aria-labelledby="newsletterTitle">
+        <div class="section-title"><div><p class="eyebrow">EMAIL MARKETING</p><h2 id="newsletterTitle">Newsletter campaigns</h2></div><button type="button" class="button button-light" id="refreshNewsletter">Refresh</button></div>
+        <div class="newsletter-summary">
+          <strong id="newsletterSubscriberCount">—</strong>
+          <span>active subscribers</span>
+          <button class="button button-light" id="syncNewsletterSubscribers" type="button">Sync subscribers to Brevo</button>
+        </div>
+        <p class="muted" id="newsletterConfigNote"></p>
+        <form class="editor-form" id="campaignForm">
+          <h3>Create and send a campaign</h3>
+          <p class="muted">A confirmation appears before sending. Brevo handles campaign delivery and its unsubscribe footer. Only opted-in newsletter subscribers are synced.</p>
+          <label>Internal campaign name<input name="campaign_name" required maxlength="120" placeholder="New collection launch" /></label>
+          <label>Email subject<input name="subject" required maxlength="180" /></label>
+          <label>Inbox preview text<input name="preview_text" maxlength="180" /></label>
+          <label>Email heading<input name="heading" required maxlength="120" /></label>
+          <label>Message (one paragraph per line)<textarea name="body_text" rows="5" required maxlength="5000"></textarea></label>
+          <div class="form-grid">
+            <label>Button label (optional)<input name="cta_label" maxlength="40" /></label>
+            <label>Button link (HTTPS, optional)<input name="cta_url" type="url" maxlength="500" placeholder="https://pose-clothing.vercel.app/" /></label>
+          </div>
+          <button class="button button-dark" type="submit">Review &amp; send campaign</button>
+        </form>
+        <div class="sales-panel"><h3>Recent campaigns</h3><div class="record-list" id="newsletterCampaignList"></div></div>
+      </section>
+
+      <section class="admin-section" id="section-shipping" aria-labelledby="shippingTitle">
+        <div class="section-title"><div><p class="eyebrow">DELIVERY</p><h2 id="shippingTitle">Shipping settings</h2></div><button type="button" class="button button-light" data-refresh>Refresh</button></div>
+        <form class="editor-form narrow-form" id="shippingForm">
+          <label>Kerala shipping fee (₹)<input name="kerala_fee" type="number" min="0" step="0.01" required /></label>
+          <label>Rest of India shipping fee (₹)<input name="rest_of_india_fee" type="number" min="0" step="0.01" required /></label>
+          <label>Free-shipping threshold (₹)<input name="free_shipping_threshold" type="number" min="0" step="0.01" value="999" required /></label>
+          <label>Low-stock alert threshold<input name="low_stock_threshold" type="number" min="0" step="1" value="3" required /></label>
+          <label>WhatsApp checkout number<input name="whatsapp_number" type="tel" inputmode="numeric" pattern="[0-9]{8,15}" required /></label>
+          <label>Dispatch window<input name="dispatch_window" maxlength="80" required /></label>
+          <label>Kerala delivery estimate<input name="kerala_delivery_window" maxlength="80" required /></label>
+          <label>Rest of India delivery estimate<input name="rest_of_india_delivery_window" maxlength="80" required /></label>
+          <label>Carrier<input name="carrier" maxlength="80" required /></label>
+          <button class="button button-dark" type="submit">Save store settings</button>
+          <p class="muted">The free-shipping threshold uses the cart subtotal before coupon discounts. Admin access is restricted by the server-side ADMIN_EMAILS allowlist.</p>
+        </form>
+        <p class="muted" id="adminEmailsNote"></p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
